@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+	<head>
+		<meta charset="UTF-8">
+		<title>ヴァイスシュヴァルツ ダメージパターン確率計算機</title>
+		<script src="vaisyu_damage_calc.js"></script>
+	</head>
+	<body style="display: flex;">
+		<div style="display: inline-block; margin-left: auto; margin-right: auto;">
+			<h1>ヴァイスシュヴァルツ ダメージパターン確率計算機</h1>
+			<h2>これは何？</h2>
+			<p>
+				相手の山札の枚数・相手の山札にあるCX (クライマックス) の枚数・ダメージの与え方 (大きさと順番) を入力すると、<br>
+				各ダメージが通るかキャンセルされるかのパターンごとの確率と、合計ダメージごとの確率を計算します。
+			</p>
+			<p>
+				計算内容は<br>
+				<a href="https://weibkaisetsu.client.jp/sonota6.html" rel="external">ヴァイスシュヴァルツ徹底解説 - ダメージパターン計算ツール</a><br>
+				と同様ですが、より高速に動作し、与えるダメージの合計が山札の枚数を超える場合もある程度の結果を出力します。
+			</p>
+			<ul>
+				<li>めくり終わっていない状態でのリフレッシュ</li>
+				<li>トリガーチェック</li>
+				<li>山札の上/下からn枚を控え室に置く</li>
+				<li>～なら、nダメージを与える</li>
+				<li>バトル相手を山札の下に置く</li>
+			</ul>
+			<p>
+				などの要素には、今のところ非対応です。
+			</p>
+			<h2>計算する！</h2>
+			<p>
+				<span style="display: inline-grid; grid-template-columns: auto auto;">
+					<span style="grid-row: 1; grid-column: 1; text-align: right;">相手の山札の枚数：</span>
+					<span style="grid-row: 1; grid-column: 2;">
+						<input id="pile" type="number" size="5" min="1" max="50" value="50"> (1～50)
+					</span>
+					<span style="grid-row: 2; grid-column: 1; text-align: right;">相手の山札にあるのCXの枚数：</span>
+					<span style="grid-row: 2; grid-column: 2;">
+						<input id="pile_cx" type="number" size="5" min="0" max="8" value="8"> (0～8、かつ山札の枚数以下)
+					</span>
+				</span>
+			</p>
+			<p>
+				ダメージの与え方 (それぞれ 0～50)：<br>
+				<span style="display: inline-grid; grid-template-columns: repeat(6, auto);">
+					<span style="grid-row: 1; grid-column: 1; padding-left: 1em;">①</span>
+					<span style="grid-row: 1; grid-column: 2;">
+						<input id="damage_1" type="number" size="5" min="0" max="50" value="0">
+					</span>
+					<span style="grid-row: 2; grid-column: 1; padding-left: 1em;">②</span>
+					<span style="grid-row: 2; grid-column: 2;">
+						<input id="damage_2" type="number" size="5" min="0" max="50" value="0">
+					</span>
+					<span style="grid-row: 3; grid-column: 1; padding-left: 1em;">③</span>
+					<span style="grid-row: 3; grid-column: 2;">
+						<input id="damage_3" type="number" size="5" min="0" max="50" value="0">
+					</span>
+					<span style="grid-row: 4; grid-column: 1; padding-left: 1em;">④</span>
+					<span style="grid-row: 4; grid-column: 2;">
+						<input id="damage_4" type="number" size="5" min="0" max="50" value="0">
+					</span>
+
+					<span style="grid-row: 1; grid-column: 3; padding-left: 1em;">⑤</span>
+					<span style="grid-row: 1; grid-column: 4;">
+						<input id="damage_5" type="number" size="5" min="0" max="50" value="0">
+					</span>
+					<span style="grid-row: 2; grid-column: 3; padding-left: 1em;">⑥</span>
+					<span style="grid-row: 2; grid-column: 4;">
+						<input id="damage_6" type="number" size="5" min="0" max="50" value="0">
+					</span>
+					<span style="grid-row: 3; grid-column: 3; padding-left: 1em;">⑦</span>
+					<span style="grid-row: 3; grid-column: 4;">
+						<input id="damage_7" type="number" size="5" min="0" max="50" value="0">
+					</span>
+					<span style="grid-row: 4; grid-column: 3; padding-left: 1em;">⑧</span>
+					<span style="grid-row: 4; grid-column: 4;">
+						<input id="damage_8" type="number" size="5" min="0" max="50" value="0">
+					</span>
+
+					<span style="grid-row: 1; grid-column: 5; padding-left: 1em;">⑨</span>
+					<span style="grid-row: 1; grid-column: 6;">
+						<input id="damage_9" type="number" size="5" min="0" max="50" value="0">
+					</span>
+					<span style="grid-row: 2; grid-column: 5; padding-left: 1em;">⑩</span>
+					<span style="grid-row: 2; grid-column: 6;">
+						<input id="damage_10" type="number" size="5" min="0" max="50" value="0">
+					</span>
+					<span style="grid-row: 3; grid-column: 5; padding-left: 1em;">⑪</span>
+					<span style="grid-row: 3; grid-column: 6;">
+						<input id="damage_11" type="number" size="5" min="0" max="50" value="0">
+					</span>
+					<span style="grid-row: 4; grid-column: 5; padding-left: 1em;">⑫</span>
+					<span style="grid-row: 4; grid-column: 6;">
+						<input id="damage_12" type="number" size="5" min="0" max="50" value="0">
+					</span>
+				</span>
+			</p>
+			<p>
+				ダメージは、①から⑫の番号順に与えます。<br>
+				ダメージ「0」および空欄は「ダメージを与えない」という意味になり、計算上無視します。(パターンに含みません)<br>
+				ダメージパターンでは、左から順に各ダメージが通ることを○、キャンセルされることを×で表します。
+			</p>
+			<p>
+				<button id="calc_button" type="button">計算する！</button>
+			</p>
+			<p>
+				<span style="display: inline-grid; grid-template-columns: auto auto;">
+					<span style="grid-row: 1; grid-column: 1;">
+						その点数
+						<select id="point_kind">
+							<option value="just">ちょうど</option>
+							<option value="or_upper">以上</option>
+							<option value="or_lower">以下</option>
+						</select>
+						の確率を表示
+					</span>
+					<span style="grid-row: 2; grid-column: 1;">
+						<textarea id="point_result" rows="20" cols="40" readonly>合計ダメージごとの確率</textarea>
+					</span>
+					<span style="grid-row: 2; grid-column: 2;">
+						<textarea id="puttern_result" rows="20" cols="40" readonly>ダメージパターンごとの確率</textarea>
+					</span>
+				</span>
+			</p>
+			<p>
+				確率は、小数第5位で四捨五入して表示しています。<br>
+				確率が (四捨五入せずに) ゼロである点数・パターンは表示を省略します。<br>
+				「不足」「枚数不足」は、カードをめくり終わる前に山札が0枚になる (ダメージ処理がリフレッシュをまたぐ) 場合を表します。
+			</p>
+		</div>
+	</body>
+</html>
